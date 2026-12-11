@@ -1,0 +1,600 @@
+@import "tailwindcss";
+@import "@fontsource/pixelify-sans/500.css";
+@import "@fontsource/pixelify-sans/600.css";
+@import "@fontsource/pixelify-sans/700.css";
+@import "@fontsource/silkscreen/400.css";
+@import "@fontsource/silkscreen/700.css";
+@import "@fontsource/chakra-petch/400.css";
+@import "@fontsource/chakra-petch/500.css";
+@import "@fontsource/chakra-petch/600.css";
+@import "@fontsource/chakra-petch/700.css";
+
+@theme {
+  --font-display: "Pixelify Sans", "Silkscreen", ui-monospace, monospace;
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  --font-sans: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+
+  /* Late-night retro arcade game-show palette (Jackbox/Quiplash energy + 16-bit pixel edge) */
+  --color-pub-bg: #161036;
+  --color-pub-surface: #231954;
+  --color-pub-elevated: #312474;
+  --color-pub-border: #5d4ac2;
+  --color-pub-ink: #fff8e7;
+  --color-pub-muted: #c7bef0;
+
+  --color-ink-black: #090617;
+  --color-stage-cream: #fff4d6;
+  --color-stage-cream-shade: #e8cf94;
+
+  --color-brand-gold: #ffd426;
+  --color-brand-gold-bright: #ffec7a;
+  --color-brand-amber: #ff9214;
+  --color-brand-pink: #ff3b9a;
+  --color-brand-teal: #18e6d5;
+  --color-brand-green: #3ce856;
+  --color-brand-red: #ff385c;
+
+  /* Connecting Wall cartridge block accents */
+  --color-wall-1: #ffd426;
+  --color-wall-2: #3ce856;
+  --color-wall-3: #36d9ff;
+  --color-wall-4: #ff6fd8;
+}
+
+@keyframes countdown-pulse {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    box-shadow: 4px 4px 0 0 var(--color-ink-black);
+  }
+  25% {
+    transform: translate(-2px, -1px) rotate(-1.2deg) scale(1.04);
+    box-shadow: 5px 5px 0 0 var(--color-brand-red);
+  }
+  50% {
+    transform: translate(2px, 0) rotate(1.2deg) scale(1.04);
+    box-shadow: 5px 5px 0 0 var(--color-brand-gold);
+  }
+  75% {
+    transform: translate(-1px, 1px) rotate(-0.8deg) scale(1.02);
+    box-shadow: 4px 4px 0 0 var(--color-brand-red);
+  }
+}
+
+@keyframes pixel-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pixel-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes pixel-lamp-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes pixel-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pixel-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes podium-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes podium-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(62px) rotate(180deg);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-pub-bg);
+    color: var(--color-pub-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeSpeed;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-pub-bg);
+    background-image:
+      radial-gradient(rgb(255 212 38 / 0.06) 1.5px, transparent 1.5px),
+      linear-gradient(180deg, #1d1547 0%, #161036 52%, #110b2b 100%);
+    background-size: 20px 20px, 100% 100%;
+    background-attachment: fixed;
+    color: var(--color-pub-ink);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-gold);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-pink);
+    color: var(--color-pub-ink);
+  }
+
+  svg[data-pixel-art="true"] {
+    shape-rendering: crispEdges;
+    image-rendering: pixelated;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .font-pixel {
+    font-family: var(--font-pixel);
+  }
+
+  /* Quiplash broadcast sunburst stage with retro halftone dots */
+  .pub-screen-glow,
+  .stage-sunburst {
+    background-color: #161036;
+    background-image:
+      radial-gradient(circle at 50% 42%, rgb(255 59 154 / 0.14), transparent 52%),
+      radial-gradient(rgb(255 244 214 / 0.065) 1.5px, transparent 1.5px),
+      repeating-conic-gradient(
+        from -7.5deg at 50% 42%,
+        #1e154c 0deg 15deg,
+        #140e33 15deg 30deg
+      );
+    background-size: 100% 100%, 16px 16px, 100% 100%;
+  }
+
+  /* Calmer retro drafting grid for host console & handheld team phone */
+  .stage-grid-bg {
+    background-color: #161036;
+    background-image:
+      linear-gradient(to right, rgb(93 74 194 / 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(93 74 194 / 0.14) 1px, transparent 1px),
+      radial-gradient(ellipse 90% 45% at 50% 0%, rgb(255 59 154 / 0.12), transparent 70%);
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+  }
+
+  /* Retro pixel checkerboard strips */
+  .pixel-checker {
+    height: 10px;
+    background-image: repeating-conic-gradient(#090617 0% 25%, #3d2d8a 0% 50%);
+    background-size: 10px 10px;
+  }
+
+  .pixel-checker-gold {
+    height: 10px;
+    background-image: repeating-conic-gradient(#ffd426 0% 25%, #090617 0% 50%);
+    background-size: 10px 10px;
+  }
+
+  .pixel-checker-party {
+    height: 8px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      #ffd426 0 16px,
+      #ff3b9a 16px 32px,
+      #18e6d5 32px 48px,
+      #3ce856 48px 64px
+    );
+    border-top: 2px solid var(--color-ink-black);
+    border-bottom: 2px solid var(--color-ink-black);
+  }
+
+  /* Subtle CRT scanline sheen strictly for dramatic stage backdrops */
+  .pixel-scanlines {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0 3px,
+      rgb(9 6 23 / 0.14) 3px 4px
+    );
+  }
+
+  /* Hard-inked 16-bit arcade panel frames (zero blurry glows, zero soft SaaS pills) */
+  .pub-card-sheen,
+  .pixel-frame {
+    border: 3px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 3px 3px 0 0 rgb(255 248 231 / 0.14),
+      inset -3px -3px 0 0 rgb(9 6 23 / 0.45),
+      5px 5px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-frame-sm {
+    border: 2px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 2px 2px 0 0 rgb(255 248 231 / 0.12),
+      inset -2px -2px 0 0 rgb(9 6 23 / 0.4),
+      3px 3px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-frame-lg {
+    border: 4px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 4px 4px 0 0 rgb(255 248 231 / 0.16),
+      inset -4px -4px 0 0 rgb(9 6 23 / 0.5),
+      8px 8px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-frame-gold {
+    border: 3px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 0 0 0 3px var(--color-brand-gold),
+      inset 0 0 0 5px var(--color-ink-black),
+      6px 6px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-frame-cream {
+    background-color: var(--color-stage-cream);
+    color: var(--color-ink-black);
+    border: 4px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 0 -5px 0 0 var(--color-stage-cream-shade),
+      inset 3px 3px 0 0 #ffffff,
+      6px 6px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-frame-pink {
+    border: 4px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 3px 3px 0 0 rgb(255 255 255 / 0.3),
+      inset -3px -3px 0 0 #b81568,
+      6px 6px 0 0 var(--color-ink-black);
+  }
+
+  /* Stamp tags & arcade badges replacing generic rounded-full pills */
+  .pixel-tag {
+    border: 2px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow: 2px 2px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-ribbon {
+    border: 3px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 2px 2px 0 0 rgb(255 255 255 / 0.35),
+      inset -2px -2px 0 0 rgb(9 6 23 / 0.28),
+      4px 4px 0 0 var(--color-ink-black);
+  }
+
+  /* Recessed pixel slot for text inputs, selects, and inner wells */
+  .pixel-well {
+    border: 2px solid var(--color-ink-black);
+    border-radius: 0;
+    background-color: #110c2b;
+    box-shadow:
+      inset 3px 3px 0 0 #090617,
+      inset -2px -2px 0 0 rgb(109 90 210 / 0.42);
+  }
+
+  .pixel-well:focus-within,
+  input.pixel-well:focus,
+  select.pixel-well:focus,
+  textarea.pixel-well:focus {
+    border-color: var(--color-brand-gold);
+    box-shadow:
+      inset 3px 3px 0 0 #090617,
+      0 0 0 2px var(--color-ink-black),
+      3px 3px 0 0 var(--color-brand-gold);
+  }
+
+  /* Quiplash-style comic speech tail anchored under cue cards */
+  .pixel-bubble {
+    position: relative;
+  }
+
+  .pixel-bubble::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    bottom: -16px;
+    width: 18px;
+    height: 12px;
+    background: var(--bubble-fill, var(--color-stage-cream));
+    border-left: 4px solid var(--color-ink-black);
+    border-right: 4px solid var(--color-ink-black);
+    border-bottom: 4px solid var(--color-ink-black);
+    box-shadow: 5px 5px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-bubble::after {
+    content: "";
+    position: absolute;
+    left: 20px;
+    bottom: -24px;
+    width: 12px;
+    height: 8px;
+    background: var(--bubble-shade, var(--color-stage-cream-shade));
+    border: 4px solid var(--color-ink-black);
+    box-shadow: 4px 4px 0 0 var(--color-ink-black);
+  }
+
+  /* Tactile 3D arcade push buttons */
+  .pixel-btn {
+    border: 3px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 0 3px 0 0 var(--btn-hi, rgb(255 255 255 / 0.38)),
+      inset 0 -4px 0 0 var(--btn-lo, rgb(9 6 23 / 0.35)),
+      4px 4px 0 0 var(--color-ink-black);
+    transition: transform 70ms steps(2, end), box-shadow 70ms steps(2, end), background-color 80ms linear;
+  }
+
+  .pixel-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow:
+      inset 0 3px 0 0 var(--btn-hi, rgb(255 255 255 / 0.45)),
+      inset 0 -4px 0 0 var(--btn-lo, rgb(9 6 23 / 0.35)),
+      5px 5px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow:
+      inset 0 2px 0 0 var(--btn-lo, rgb(9 6 23 / 0.35)),
+      1px 1px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-btn:disabled {
+    box-shadow: 2px 2px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-btn-sm {
+    border: 2px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 0 2px 0 0 var(--btn-hi, rgb(255 255 255 / 0.3)),
+      inset 0 -2px 0 0 var(--btn-lo, rgb(9 6 23 / 0.35)),
+      2px 2px 0 0 var(--color-ink-black);
+    transition: transform 60ms steps(2, end), box-shadow 60ms steps(2, end), background-color 80ms linear;
+  }
+
+  .pixel-btn-sm:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow:
+      inset 0 2px 0 0 var(--btn-hi, rgb(255 255 255 / 0.4)),
+      inset 0 -2px 0 0 var(--btn-lo, rgb(9 6 23 / 0.35)),
+      3px 3px 0 0 var(--color-ink-black);
+  }
+
+  .pixel-btn-sm:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-ink-black);
+  }
+
+  .pixel-btn-sm:disabled {
+    box-shadow: 1px 1px 0 0 var(--color-ink-black);
+  }
+
+  /* Retro hard pixel-card lift for clickable arcade portals */
+  .pixel-portal {
+    border: 4px solid var(--color-ink-black);
+    border-radius: 0;
+    box-shadow:
+      inset 3px 3px 0 0 rgb(255 248 231 / 0.16),
+      inset -3px -3px 0 0 rgb(9 6 23 / 0.45),
+      7px 7px 0 0 var(--portal-shadow, var(--color-ink-black));
+    transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), background-color 80ms linear;
+  }
+
+  .pixel-portal:hover {
+    transform: translate(-3px, -3px);
+    box-shadow:
+      inset 3px 3px 0 0 rgb(255 248 231 / 0.24),
+      inset -3px -3px 0 0 rgb(9 6 23 / 0.45),
+      10px 10px 0 0 var(--portal-shadow, var(--color-ink-black));
+  }
+
+  .pixel-portal:active {
+    transform: translate(4px, 4px);
+    box-shadow:
+      inset 2px 2px 0 0 rgb(9 6 23 / 0.45),
+      3px 3px 0 0 var(--portal-shadow, var(--color-ink-black));
+  }
+
+  /* Chunky hard comic-arcade text outlines & extrusions */
+  .pixel-shadow {
+    text-shadow: 2px 2px 0 var(--color-ink-black);
+  }
+
+  .pixel-shadow-md {
+    text-shadow:
+      -2px 0 0 var(--color-ink-black),
+      2px 0 0 var(--color-ink-black),
+      0 -2px 0 var(--color-ink-black),
+      0 2px 0 var(--color-ink-black),
+      4px 4px 0 var(--color-ink-black);
+  }
+
+  .pixel-shadow-hero {
+    text-shadow:
+      -2px -2px 0 var(--color-ink-black),
+      2px -2px 0 var(--color-ink-black),
+      -2px 2px 0 var(--color-ink-black),
+      2px 2px 0 var(--color-ink-black),
+      0 4px 0 var(--color-ink-black),
+      5px 5px 0 var(--color-ink-black),
+      8px 8px 0 var(--color-brand-pink);
+  }
+
+  .pixel-shadow-logo {
+    text-shadow:
+      -2px 0 0 var(--color-ink-black),
+      2px 0 0 var(--color-ink-black),
+      0 -2px 0 var(--color-ink-black),
+      0 2px 0 var(--color-ink-black),
+      3px 3px 0 var(--color-brand-amber),
+      5px 5px 0 var(--color-ink-black);
+  }
+
+  /* Segmented arcade meter fill */
+  .pixel-meter-fill {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-brand-gold) 0 10px,
+      var(--color-brand-amber) 10px 12px,
+      var(--color-ink-black) 12px 14px
+    );
+  }
+
+  /* Stepped retro animations */
+  .countdown-urgent {
+    animation: countdown-pulse 0.55s steps(2, end) infinite;
+  }
+
+  .pixel-bob {
+    animation: pixel-bob 1.2s steps(2, end) infinite;
+  }
+
+  .pixel-twinkle {
+    animation: pixel-twinkle 1.4s steps(2, end) infinite;
+  }
+
+  .pixel-lamp-blink {
+    animation: pixel-lamp-blink 0.8s steps(2, start) infinite;
+  }
+
+  .pixel-pop {
+    animation: pixel-pop 240ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+
+  .pixel-shake {
+    animation: pixel-shake 260ms steps(2, end) 2;
+  }
+}
+
+.podium-rise {
+  animation: podium-rise 480ms steps(8, end) both;
+}
+
+.podium-spark {
+  position: absolute;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
+  border: 2px solid var(--color-ink-black);
+  background: var(--color-brand-gold);
+  opacity: 0;
+  animation: podium-spark 1.5s steps(10, end) infinite both;
+}
+
+.podium-spark:nth-child(4n + 2) {
+  background: var(--color-brand-pink);
+  width: 10px;
+  height: 10px;
+}
+
+.podium-spark:nth-child(4n + 3) {
+  background: var(--color-brand-teal);
+  width: 12px;
+  height: 8px;
+}
+
+.podium-spark:nth-child(4n + 4) {
+  background: var(--color-brand-green);
+  width: 9px;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-urgent,
+  .pixel-bob,
+  .pixel-twinkle,
+  .pixel-lamp-blink,
+  .pixel-pop,
+  .pixel-shake,
+  .podium-rise,
+  .podium-spark {
+    animation: none;
+  }
+
+  .podium-spark {
+    opacity: 0;
+  }
+}

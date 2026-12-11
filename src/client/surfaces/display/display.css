@@ -1,0 +1,128 @@
+/* Scoped 16:9 Venue TV Display styles (T13).
+ *
+ * Scales proportionally across 1280x720 and 1920x1080 with zero scrollbars.
+ * At 1920x1080: --tv-body computes to 42px (>= 40px acceptance requirement).
+ * At 1280x720:  --tv-body computes to 28px (crisp and legible).
+ */
+
+.tv-display-root {
+  --tv-body: clamp(24px, min(2.1875vw, 3.8889vh), 44px);
+  --tv-lead: clamp(28px, min(2.604vw, 4.63vh), 54px);
+  --tv-title: clamp(42px, min(4.375vw, 7.78vh), 86px);
+  --tv-hero: clamp(54px, min(5.5vw, 9.75vh), 112px);
+  --tv-kicker: clamp(14px, min(1.08vw, 1.92vh), 23px);
+  --tv-meta: clamp(13px, min(0.95vw, 1.72vh), 20px);
+  /* High-contrast secondary ink and rims for an 8-metre pub TV. Host and phones keep the base palette. */
+  --color-pub-muted: #e3dcff;
+  --color-pub-border: #7864e6;
+  --color-pub-elevated: #36287f;
+
+  font-size: var(--tv-body);
+  line-height: 1.24;
+}
+
+.tv-body {
+  font-size: var(--tv-body);
+  line-height: 1.26;
+}
+
+.tv-lead {
+  font-size: var(--tv-lead);
+  line-height: 1.2;
+}
+
+.tv-title {
+  font-size: var(--tv-title);
+  line-height: 1.02;
+}
+
+.tv-hero {
+  font-size: var(--tv-hero);
+  line-height: 1;
+}
+
+.tv-kicker {
+  font-size: var(--tv-kicker);
+  line-height: 1.2;
+}
+
+.tv-meta {
+  font-size: var(--tv-meta);
+  line-height: 1.25;
+}
+
+/* Lobby JoinQR sizing so the QR stays large at 1080p and fits cleanly at 720p. */
+.tv-lobby-qr svg {
+  width: clamp(168px, min(14vw, 24.5vh), 268px);
+  height: clamp(168px, min(14vw, 24.5vh), 268px);
+}
+
+/* Format Display stage containment and TV legibility tuning. */
+.tv-format-stage {
+  container-type: inline-size;
+  width: 100%;
+}
+
+/* Bound MapCanvas SVG height so Pin Drop never overflows 16:9 screens. */
+.tv-format-stage[data-format-kind='map'] svg[data-map-view] {
+  max-height: 50vh;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.tv-format-stage[data-format-kind='map'][data-phase='question_revealed'] svg[data-map-view] {
+  max-height: 39vh;
+}
+
+/* Compact countdown on 720p displays so top bar preserves stage height. */
+@media (max-height: 820px) {
+  .tv-countdown-wrap [role='timer'] {
+    padding: 0.35rem 0.95rem;
+    border-radius: 0;
+  }
+
+  .tv-countdown-wrap [role='timer'] .font-display {
+    font-size: 2.75rem;
+  }
+
+  /* Keep The Wall's 4x4 grid comfortable inside 1280x720. */
+  .tv-format-stage[data-format-kind='wall'] .grid-cols-4 > div {
+    min-height: 4.25rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+}
+
+/* Boost format body legibility at 1080p (8m viewing distance). */
+@media (min-width: 1600px) and (min-height: 900px) {
+  .tv-format-stage[data-format-kind='clues'] h2 {
+    font-size: 3.1rem;
+    line-height: 1.08;
+  }
+
+  .tv-format-stage[data-format-kind='clues'] ol p {
+    font-size: 2.2rem;
+    line-height: 1.24;
+  }
+
+  .tv-format-stage[data-format-kind='chrono'] > div > p {
+    font-size: 2.75rem;
+    line-height: 1.15;
+  }
+
+  .tv-format-stage[data-format-kind='chrono'] li {
+    font-size: 1.85rem;
+    line-height: 1.22;
+  }
+
+  .tv-format-stage[data-format-kind='map'] p {
+    font-size: 2.65rem;
+    line-height: 1.15;
+  }
+
+  .tv-leaderboard-stage li {
+    font-size: 2.45rem;
+    line-height: 1.18;
+  }
+}
